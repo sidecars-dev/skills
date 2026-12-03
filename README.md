@@ -5,7 +5,7 @@ Two Agent Skills that teach an agent the [sidecars.dev](https://sidecars.dev) re
 - `api-design-review`: the design as concise code on a pushed branch, before implementation starts.
 - `change-review`: the finished work, split into a Stack of Change Sets, before it becomes pull requests.
 
-The agent submits with the `sidecars` CLI, waits in the background while the human reviews, then replies to every comment and submits the next Round until the human approves. The skills name only six stable commands and leave every flag and manifest field to the CLI's `--help` and `sidecars review schema`.
+The agent submits with the `sidecars` CLI, waits in the background while the human reviews, then replies to every comment and submits the next Round until the human approves. The skills name only seven stable commands and leave every flag and manifest field to the CLI's `--help` and `sidecars review schema`.
 
 ## Install
 

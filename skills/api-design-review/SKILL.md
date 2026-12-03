@@ -5,7 +5,7 @@ description: Put an API design before the human on sidecars.dev as concise desig
 
 An API Design Review shows the human the shape of the work before you build it: the smallest amount of code that conveys the design, in whatever language the work is in. The human reads it on sidecars.dev, often hours later and on their phone, and hands it back with a Verdict: Approve or Request Changes. You drive it with the `sidecars` CLI. You push ordinary branches to GitHub and never open a pull request.
 
-This skill names six commands: `sidecars whoami`, `sidecars login`, `sidecars review schema`, `sidecars review submit`, `sidecars review wait` and `sidecars review handback`. Every flag and manifest field is in `sidecars <command> --help` and `sidecars review schema design`. Read them there, since they track the CLI.
+This skill names seven commands: `sidecars whoami`, `sidecars login`, `sidecars review schema`, `sidecars review submit`, `sidecars review wait`, `sidecars review handback` and `sidecars review close`. Every flag and manifest field is in `sidecars <command> --help` and `sidecars review schema design`. Read them there, since they track the CLI.
 
 ## 1. Check the CLI
 
@@ -55,6 +55,8 @@ The Handback opens with a `state:` line and ends with a `next:` line. Do what th
 - `changes_requested`: [iterate](#5-iterate-on-request-changes).
 - `approved`: [finish](#6-finish-on-approve). Approve is final.
 - `closed`: the human set the Review aside. Stop work on it.
+
+If you stop the work yourself (for example, the pull request was closed, the work was dropped, or you submitted the wrong work), run `sidecars review close KEY-n` so the Review leaves the human's queue. If the CLI has no `close` command yet, tell the human to close the Review on sidecars.dev.
 - `waiting`: the human hasn't handed back yet. After a `--timeout`, wait again. After `handback`, tell the human it's still waiting on them, and run `handback` again when they say they're done.
 
 When `wait` fails instead, do what its `next:` line says, following [Auth](#auth) when it names `sidecars login`.
